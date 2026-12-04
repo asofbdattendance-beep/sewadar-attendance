@@ -20,6 +20,9 @@ const MAINTENANCE_MESSAGE = 'Site Under Maintenance - Will resume on 7 December,
 const MAINTENANCE_MESSAGE_HI = 'साइट का मेंटेनेंस चल रहा है - 7 दिसंबर, रात 00:00 बजे (6 दिसंबर, रात 12:00 बजे) से पुनः शुरू होगी'
 
 function MaintenanceScreen() {
+  // Drop any saved login on this device so nobody lands back inside the app
+  // with an old session once maintenance ends.
+  useEffect(() => { supabase.auth.signOut({ scope: 'local' }).catch(() => {}) }, [])
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="maintenance-title" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(15,23,42,0.55)', padding: '1.5rem' }}>
       <div style={{ background: '#fff', borderRadius: 16, padding: '2.5rem 2rem', boxShadow: '0 20px 50px rgba(15,23,42,0.25)', border: '1px solid #e2e8f0', maxWidth: 560, width: '100%', boxSizing: 'border-box', textAlign: 'center' }}>
